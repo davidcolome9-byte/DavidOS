@@ -1,3 +1,5 @@
+> 2026-12-12 candidate (unreleased) • Projects supports local IntakeHub review files. See docs/INTEGRATIONS.md.
+
 > Google resource routing candidate - 2026-10-07: Owner-authorized
 > documentation/setup work adds supervised Google resources in
 > AI_TOOL_ROUTING.md section 4.8. This isolated candidate is based on

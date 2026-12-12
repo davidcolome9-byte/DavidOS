@@ -522,3 +522,18 @@ export function uid(): string {
 export function nowIso(): string {
   return new Date().toISOString();
 }
+
+// Transient review file. Only an explicitly saved project enters AppState.
+export interface IntakeCandidate {
+  repo: string;
+  topic: 'Intake' | 'Testing' | 'Analytics' | 'Media' | 'Learning' | 'Archive' | 'Research';
+  evidence: 'link' | 'mention';
+  sources: number;
+}
+export interface IntakeReview {
+  reviewed: number;
+  unmatched: number;
+  pendingMedia: number;
+  total: number;
+  items: IntakeCandidate[];
+}

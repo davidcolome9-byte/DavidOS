@@ -2268,3 +2268,9 @@ no runtime integration, account permission, API key, billing attribution,
 background task, merge, publication or deployment is authorized by it.
 The local setup report owns installation evidence; none is copied into this
 public repository. Unrelated existing working-tree changes are preserved.
+
+## 2026-12-12 • Intake review candidate
+
+Use an explicit local file handoff to avoid external calls, secrets and background
+sync. Keep reports out of the persistent store. Reuse the project editor, storage
+and redacted audit trail. No new runtime dependency or state migration.
