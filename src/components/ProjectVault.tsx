@@ -1,3 +1,5 @@
+import IntakeReviewPanel from './IntakeReviewPanel';
+import { reviewNote, trials } from '../lib/intakeReview';
 import { useState } from 'react';
 import { useStore, upsert, removeById } from '../state/store';
 import type { Project, ProjectStatus } from '../lib/types';
@@ -80,6 +82,17 @@ export default function ProjectVault() {
             </div>
           </details>
         ))}
+      </div>
+
+      <div hidden={!!editing}>
+        <IntakeReviewPanel projects={state.projects} draft={(item, project) => {
+          const note = reviewNote(item);
+          setEditing(project
+            ? { ...project, notes: [project.notes, note].filter(Boolean).join('\n\n') }
+            : { ...EMPTY, id: uid(), updatedAt: nowIso(), name: item.repo, area: item.topic,
+                nextAction: trials[item.topic], notes: note });
+          requestAnimationFrame(() => document.getElementById('project-name')?.focus());
+        }} />
       </div>
 
       {editing && (

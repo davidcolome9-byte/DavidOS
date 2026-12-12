@@ -64,3 +64,13 @@ Details: docs/roadmap.md. Each integration ships read-only/draft-first,
 with every write behind ApprovalGate. This sequence and the ApprovalGate
 design are not package authorization; each integration requires David's
 separate explicit authorization before work or provider access begins.
+
+## IntakeHub review (candidate, 2026-12-12)
+
+Projects → Review IntakeHub suggestions reads a user-selected local JSON file under 100 KB.
+The intakehub.research.v1 envelope carries reviewed, unmatched, pendingMedia, total, and
+up to 200 items with repo, topic, evidence, and sources. No remote adapter is involved.
+A topic or repository word can suggest an active project. Review the destination and
+edit the draft before Save (local). Existing notes are retained. Repeated imports
+detect the saved source line until it is edited or removed. No raw capture is required.
+This version cannot verify a project's license, maintenance, suitability or safety.
